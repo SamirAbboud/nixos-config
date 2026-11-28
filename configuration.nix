@@ -36,7 +36,19 @@
 
   services.power-profiles-daemon.enable = true;
 
-  virtualisation.docker.enable = true;
+  virtualisation = {
+    docker.enable = true;
+    libvirtd = {
+      enable = true;
+      qemu = {
+        package = pkgs.qemu_kvm;
+        runAsRoot = true;
+        swtpm.enable = true;
+      };
+    };
+  };
+
+  programs.virt-manager.enable = true;
 
   # Custom Lenovo Conservation Mode Service
   systemd.services.lenovo-conservation-mode = {
@@ -55,6 +67,7 @@
   networking = {
     hostName = "nixos";
     networkmanager.enable = true;
+    firewall.trustedInterfaces = [ "virbr0" ];
   };
 
   # Route ONLY .test domain traffic to local dnsmasq
@@ -94,6 +107,8 @@
       "wheel"
       "networkmanager"
       "docker"
+      "libvirtd"
+      "kvm"
     ];
   };
 
