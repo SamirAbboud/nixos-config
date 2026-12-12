@@ -1,4 +1,13 @@
 { pkgs, ... }: {
+  home.pointerCursor = {
+    enable = true;
+    name = "Bibata-Modern-Ice";
+    package = pkgs.bibata-cursors;
+    size = 24;
+    gtk.enable = true;
+    x11.enable = true;
+  };
+
   home.packages = with pkgs; [
     # GUI Apps
     firefox
@@ -20,7 +29,6 @@
     nwg-look
     kdePackages.qtstyleplugin-kvantum
     qt6Packages.qt6ct
-    bibata-cursors
     gtk3
     glib
     gsettings-desktop-schemas

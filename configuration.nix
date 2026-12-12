@@ -174,6 +174,15 @@
     "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas";
 
   # ===========================================================================
+  # X11 & OXWM SESSION
+  # ===========================================================================
+  services.xserver = {
+    enable = true;
+    xkb.layout = "us";
+    windowManager.oxwm.enable = true;
+  };
+
+  # ===========================================================================
   # USER SYSTEMD SERVICES
   # ===========================================================================
   systemd.user.services = {
@@ -251,7 +260,17 @@
     curl
     htop
     pciutils
+
+    # X11 essentials for oxwm
+    xinit
+    xwallpaper
+    xclip
+    haskellPackages.greenclip
+    maim
+    picom
   ];
+
+  environment.pathsToLink = [ "/share/oxwm" ];
 
   # Nix Daemon Settings & Maintenance
   nix = {
