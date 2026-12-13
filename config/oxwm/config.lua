@@ -29,10 +29,6 @@ end
 -- Define your variables here for easy customization throughout the config.
 -- This makes it simple to change keybindings, colors, and settings in one place.
 
-local f = io.open("/proc/sys/kernel/osrelease", "r")
-local kernel = f and f:read("*l") or "Linux"
-if f then f:close() end
-
 -- Modifier key: "Mod4" is the Super/Windows key, "Mod1" is Alt
 local modkey = "Mod4"
 
@@ -54,6 +50,7 @@ local colors = {
     grey = "#bbbbbb",
     blue = "#6dade3",
     purple = "#ad8ee6",
+    yellow = "#e0af68",
 }
 
 -- Workspace tags - can be numbers, names, or icons (requires a Nerd Font)
@@ -66,10 +63,11 @@ local bar_font = "JetBrainsMono Nerd Font Propo:style=Bold:size=12"
 -- Define your blocks
 -- Similar to widgets in qtile, or dwmblocks
 local blocks = {
-    oxwm.bar.block.static({
-      text = " " .. kernel,
-      interval = 999999999,
-      color = colors.red,
+    oxwm.bar.block.datetime({
+      format = "󰸘 {}",
+      date_format = "%a, %b %d - %H:%M",
+      interval = 1,
+      color = colors.blue,
       underline = true,
     }),
     oxwm.bar.block.static({
@@ -79,36 +77,56 @@ local blocks = {
       underline = false,
     }),
     oxwm.bar.block.ram({
-        format = "󰍛 Ram: {used}/{total} GB",
-        interval = 5,
-        color = colors.light_blue,
-        underline = true,
+      format = " {used}/{total} GB",
+      interval = 5,
+      color = colors.light_blue,
+      underline = true,
     }),
     oxwm.bar.block.static({
-        text = "│",
-        interval = 999999999,
-        color = colors.lavender,
-        underline = false,
+      text = "│",
+      interval = 999999999,
+      color = colors.lavender,
+      underline = false,
     }),
-    oxwm.bar.block.datetime({
-        format = "󰸘 {}",
-        date_format = "%a, %b %d - %H:%M",
-        interval = 1,
-        color = colors.cyan,
-        underline = true,
+    oxwm.bar.block.shell({
+      format = " {}%",
+      command = "awk '/^cpu /{u=$2+$4; t=$2+$4+$5; if (NR==1){u1=u; t1=t;} else printf \"%.1f\", (u-u1)*100/(t-t1)}' <(grep '^cpu ' /proc/stat) <(sleep 0.2; grep '^cpu ' /proc/stat)",
+      interval = 3,
+      color = colors.purple,
+      underline = true,
+    }),
+    oxwm.bar.block.static({
+      text = "│",
+      interval = 999999999,
+      color = colors.lavender,
+      underline = false,
+    }),
+    oxwm.bar.block.shell({
+      format = " {}",
+      command = "xkblayout-state print %s | awk '{print ($1 == \"us\" ? \"EN\" : \"AR\")}'",
+      interval = 1,
+      color = colors.yellow,
+      underline = true,
+      click = "xkblayout-state set +1",
+    }),
+    oxwm.bar.block.static({
+      text = "│",
+      interval = 999999999,
+      color = colors.lavender,
+      underline = false,
     }),
     -- Uncomment to add battery status (useful for laptops)
     oxwm.bar.block.battery({
-        format = "Bat: {}%",
-        charging = "⚡ Bat: {}%",
-        discharging = "- Bat: {}%",
-        full = "✓ Bat: {}%",
-        interval = 30,
-        color = colors.green,
-        underline = true,
-        -- click: run a command when the block is clicked
-        -- click = "alacritty -e btop",
-        -- click = { command = "bluetui", floating = true },
+      format = "  {}%",
+      charging = " {}%",
+      discharging = "- {}%",
+      full = "󰂀 {}%",
+      interval = 30,
+      color = colors.green,
+      underline = true,
+      -- click: run a command when the block is clicked
+      -- click = "alacritty -e btop",
+      -- click = { command = "bluetui", floating = true },
     }),
 };
 
@@ -353,10 +371,11 @@ oxwm.key.chord({
 -- Commands to run once when OXWM starts
 -- Uncomment and modify these examples, or add your own
 
-oxwm.autostart("picom")
 -- oxwm.autostart("feh --bg-scale ~/wallpaper.jpg")
 -- oxwm.autostart("dunst")
 -- oxwm.autostart("nm-applet")
+oxwm.autostart("picom")
 oxwm.autostart("xsetroot -cursor_name left_ptr")
 oxwm.autostart("xwallpaper --zoom ~/Pictures/Wallpapers/wall1.png")
 oxwm.autostart("greenclip daemon")
+oxwm.autostart("setxkbmap -layout us,ara -option grp:alt_shift_toggle")

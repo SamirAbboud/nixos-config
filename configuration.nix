@@ -268,6 +268,7 @@
     haskellPackages.greenclip
     maim
     picom
+    xkblayout-state
   ];
 
   environment.pathsToLink = [ "/share/oxwm" ];
