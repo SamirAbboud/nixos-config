@@ -193,7 +193,11 @@ oxwm.gaps.set_outer(5, 5)
 -- - Configure window behavior based on title or class
 
 -- Examples (uncomment to use):
-oxwm.rule.add({ instance = "gimp", floating = true })
+oxwm.rule.add({ class = "firefox", tag = 2, focus = true })
+oxwm.rule.add({ class = "Thunar", tag = 3, focus = true, floating = true })
+oxwm.rule.add({ instance = "vscodium", class = "VSCodium", tag = 4, focus = true })
+oxwm.rule.add({ instance = "google-chrome", class = "Google-chrome", tag = 5, focus = true })
+oxwm.rule.add({ class = "HTTPie", title = "HTTPie", tag = 8, focus = true })
 -- oxwm.rule.add({ class = "Alacritty", tag = 9, focus = true })
 -- oxwm.rule.add({ class = "firefox", title = "Library", floating = true })
 -- oxwm.rule.add({ class = "firefox", tag = 2 })
