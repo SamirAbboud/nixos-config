@@ -6,9 +6,12 @@
       nativeBuildInputs = (old.nativeBuildInputs or []) ++ [pkg-config];
       buildInputs = (old.buildInputs or []) ++ [harfbuzz libXcursor];
     }))
-    (pkgs.dmenu.overrideAttrs (_: {
+    (pkgs.dmenu.overrideAttrs (old: {
       src = ../config/dmenu;
       patches = [];
+      postInstall = (old.postInstall or "") + ''
+        install -Dm755 dmenu-apps $out/bin/dmenu-apps
+      '';
     }))
   ];
 

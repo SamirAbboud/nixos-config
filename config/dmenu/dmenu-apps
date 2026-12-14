@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+declare -A cmds
+declare -A terms
+
+dirs=(
+  /run/current-system/sw/share/applications
+  "/etc/profiles/per-user/$USER/share/applications"
+  "$HOME/.nix-profile/share/applications"
+  "$HOME/.local/share/applications"
+)
+
+for dir in "${dirs[@]}"; do
+  [ -d "$dir" ] || continue
+  for file in "$dir"/*.desktop; do
+    [ -f "$file" ] || continue
+    name="" exec="" nodisplay="" term="" in_entry=0
+
+    while IFS='=' read -r key val; do
+      [[ "$key" == "[Desktop Entry]" ]] && { in_entry=1; continue; }
+      [[ "$key" == \[* ]] && in_entry=0
+      (( in_entry )) || continue
+
+      case "$key" in
+        Name)      [[ -z "$name" ]] && name="$val" ;;
+        Exec)      [[ -z "$exec" ]] && exec="${val// %[fFuUdDnNickvm]/}" ;;
+        NoDisplay) nodisplay="${val,,}" ;;
+        Terminal)  term="${val,,}" ;;
+      esac
+    done < "$file"
+
+    if [[ -n "$name" && -n "$exec" && "$nodisplay" != "true" ]]; then
+      cmds["$name"]="$exec"
+      terms["$name"]="$term"
+    fi
+  done
+done
+
+choice=$(printf '%s\n' "${!cmds[@]}" | sort -u | dmenu -i -p "Apps:")
+[[ -z "$choice" ]] && exit 0
+
+if [[ "${terms[$choice]}" == "true" ]]; then
+  exec st -e bash -c "${cmds[$choice]}"
+else
+  exec bash -c "${cmds[$choice]}"
+fi
