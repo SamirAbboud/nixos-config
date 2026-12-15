@@ -182,6 +182,8 @@
     windowManager.oxwm.enable = true;
   };
 
+  security.pam.services.i3lock.enable = true;
+
   # ===========================================================================
   # USER SYSTEMD SERVICES
   # ===========================================================================
@@ -269,6 +271,9 @@
     maim
     picom
     xkblayout-state
+    i3lock-color
+    imagemagick
+    xss-lock
   ];
 
   environment.pathsToLink = [ "/share/oxwm" ];

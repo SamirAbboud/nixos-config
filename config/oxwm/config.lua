@@ -295,6 +295,9 @@ oxwm.key.bind({ modkey, "Shift" }, "B", oxwm.toggle_bar())
 oxwm.key.bind({ modkey, "Shift" }, "Q", oxwm.quit())
 oxwm.key.bind({ modkey, "Shift" }, "R", oxwm.restart())
 
+-- Lock Screen
+oxwm.key.bind({ modkey, "Shift" }, "X", oxwm.spawn({ "sh", "-c", "~/.config/oxwm/lock.sh" }))
+
 -- Focus movement [1 for up in the stack, -1 for down]
 oxwm.key.bind({ modkey }, "J", oxwm.client.focus_stack(1))
 oxwm.key.bind({ modkey }, "K", oxwm.client.focus_stack(-1))
@@ -384,3 +387,7 @@ oxwm.autostart("xsetroot -cursor_name left_ptr")
 oxwm.autostart("xwallpaper --zoom ~/Pictures/Wallpapers/wall1.png")
 oxwm.autostart("greenclip daemon")
 oxwm.autostart("setxkbmap -layout us,ara -option grp:alt_shift_toggle")
+
+-- Screen lock
+oxwm.autostart("xset s 300")
+oxwm.autostart("xss-lock -- ~/.config/oxwm/lock.sh")
