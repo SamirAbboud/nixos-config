@@ -6,6 +6,16 @@
       nativeBuildInputs = (old.nativeBuildInputs or []) ++ [pkg-config];
       buildInputs = (old.buildInputs or []) ++ [harfbuzz libXcursor];
     }))
+    (makeDesktopItem {
+      name = "st";
+      desktopName = "st";
+      genericName = "Terminal";
+      comment = "Simple terminal emulator for X";
+      exec = "st";
+      icon = "utilities-terminal";
+      terminal = false;
+      categories = ["System" "TerminalEmulator"];
+    })
     (pkgs.dmenu.overrideAttrs (old: {
       src = ../config/dmenu;
       patches = [];
