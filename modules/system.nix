@@ -3,6 +3,7 @@
     # Terminal Utilities
     kitty
     starship
+    tmux
     eza
     zoxide
     fzf

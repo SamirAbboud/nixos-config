@@ -312,6 +312,8 @@ in
         fi
 
         source "${pkgs.blesh}/share/blesh/ble.sh" --noattach
+        bleopt exec_errexit_mark=
+        bleopt exec_elapsed_mark=
         [[ -r "$HOME/.config/blesh/theme.sh" ]] && source "$HOME/.config/blesh/theme.sh"
         ble-attach
       fi
