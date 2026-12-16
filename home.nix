@@ -5,6 +5,7 @@
     ./modules/dev.nix
     ./modules/system.nix
     ./modules/suckless.nix
+    ./modules/terminal.nix
   ];
   home.username = "samir";
   home.homeDirectory = "/home/samir";
