@@ -1,5 +1,6 @@
 {...}: {
   imports = [
+    ./modules/bash.nix
     ./modules/desktop.nix
     ./modules/dev.nix
     ./modules/system.nix

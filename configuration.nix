@@ -98,11 +98,8 @@
   # ===========================================================================
   # USER ACCOUNTS & SHELL
   # ===========================================================================
-  programs.fish.enable = true;
-
   users.users.samir = {
     isNormalUser = true;
-    shell = pkgs.fish;
     extraGroups = [
       "wheel"
       "networkmanager"
