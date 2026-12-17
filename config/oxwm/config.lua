@@ -362,6 +362,13 @@ oxwm.key.bind({ modkey, "Control", "Shift" }, "7", oxwm.tag.toggletag(6))
 oxwm.key.bind({ modkey, "Control", "Shift" }, "8", oxwm.tag.toggletag(7))
 oxwm.key.bind({ modkey, "Control", "Shift" }, "9", oxwm.tag.toggletag(8))
 
+-- General keybindings for volume, brightness and media controls
+oxwm.key.bind({}, "XF86AudioLowerVolume", oxwm.spawn("~/.local/bin/volume -5"))
+oxwm.key.bind({}, "XF86AudioRaiseVolume", oxwm.spawn("~/.local/bin/volume +5"))
+oxwm.key.bind({}, "XF86AudioMute", oxwm.spawn("~/.local/bin/volume mute"))
+oxwm.key.bind({}, "XF86MonBrightnessUp", oxwm.spawn("~/.local/bin/brightness 5%+"))
+oxwm.key.bind({}, "XF86MonBrightnessDown", oxwm.spawn("~/.local/bin/brightness 5%-"))
+
 -------------------------------------------------------------------------------
 -- Advanced: Keychords
 -------------------------------------------------------------------------------
@@ -380,8 +387,8 @@ oxwm.key.chord({
 -- Uncomment and modify these examples, or add your own
 
 -- oxwm.autostart("feh --bg-scale ~/wallpaper.jpg")
--- oxwm.autostart("dunst")
 -- oxwm.autostart("nm-applet")
+oxwm.autostart("dunst")
 oxwm.autostart("picom")
 oxwm.autostart("xsetroot -cursor_name left_ptr")
 oxwm.autostart("xwallpaper --zoom ~/Pictures/Wallpapers/wall1.png")

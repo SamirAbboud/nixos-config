@@ -259,18 +259,7 @@
     curl
     htop
     pciutils
-
-    # X11 essentials for oxwm
     xinit
-    xwallpaper
-    xclip
-    haskellPackages.greenclip
-    maim
-    picom
-    xkblayout-state
-    i3lock-color
-    imagemagick
-    xss-lock
   ];
 
   environment.pathsToLink = [ "/share/oxwm" ];

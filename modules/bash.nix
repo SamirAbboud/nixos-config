@@ -164,7 +164,6 @@ in
     shellAliases = {
       # General Utilities
       code = "codium";
-      y = "yazi";
       ht = "htop";
       cls = "clear";
 
@@ -182,6 +181,9 @@ in
       gp = "git push";
       gl = "git log";
       nah = "git reset --hard && git clean -df";
+
+      # System Utilities
+      nrs = "sudo nixos-rebuild switch --flake ~/Code/nixos-config#nixos --impure";
     };
 
     initExtra = ''
