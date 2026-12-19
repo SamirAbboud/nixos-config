@@ -270,7 +270,7 @@ oxwm.key.bind({ modkey, "Shift" }, "F", oxwm.client.toggle_fullscreen())
 oxwm.key.bind({ modkey, "Shift" }, "Space", oxwm.client.toggle_floating())
 
 -- Layout management
-oxwm.key.bind({ modkey }, "F", oxwm.layout.set("normie"))
+-- oxwm.key.bind({ modkey }, "F", oxwm.layout.set("normie"))
 oxwm.key.bind({ modkey }, "C", oxwm.layout.set("tiling"))
 -- Cycle through layouts
 oxwm.key.bind({ modkey }, "N", oxwm.layout.cycle())
@@ -372,13 +372,17 @@ oxwm.key.bind({}, "XF86MonBrightnessDown", oxwm.spawn("~/.local/bin/brightness 5
 -------------------------------------------------------------------------------
 -- Advanced: Keychords
 -------------------------------------------------------------------------------
--- Keychords allow you to bind multiple-key sequences (like Emacs or Vim)
--- Format: {{modifiers}, key1}, {{modifiers}, key2}, ...
--- Example: Press Mod4+Space, then release and press T to spawn a terminal
+-- Dmenu scripts namespace (Mod+F prefix)
 oxwm.key.chord({
-    { { modkey }, "Space" },
+    { { modkey }, "F" },
     { {},         "T" }
-}, oxwm.spawn_terminal())
+}, oxwm.spawn({ "sh", "-c", "dmenu-tmux" }))
+
+oxwm.key.chord({
+    { { modkey }, "F" },
+    { {},         "P" }
+}, oxwm.spawn({ "sh", "-c", "dmenu-projects" }))
+
 
 -------------------------------------------------------------------------------
 -- Autostart

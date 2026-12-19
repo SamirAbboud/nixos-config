@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+terminal="st"
+
+# Pick repo from ~/Code (safe for spaces/special characters)
+configs="$(find "$HOME/Code" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | sort)"
+[ -n "$configs" ] || exit 0
+
+chosen="$(printf '%s\n' "$configs" | dmenu -i -l 15 -fn "JetBrainsMonoNerdFont:size=14" -p "Projects:" || true)"
+[ -n "$chosen" ] || exit 0
+
+dir="$HOME/Code/$chosen"
+
+# Launch terminal: attach to existing session or create new one in $dir
+exec "$terminal" -e tmux new-session -As "$chosen" -c "$dir"

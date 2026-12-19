@@ -20,7 +20,9 @@
       src = ../config/dmenu;
       patches = [];
       postInstall = (old.postInstall or "") + ''
-        install -Dm755 dmenu-apps $out/bin/dmenu-apps
+        for script in scripts/*; do
+          install -Dm755 "$script" "$out/bin/$(basename "$script")"
+        done
       '';
     }))
   ];
