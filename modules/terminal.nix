@@ -169,7 +169,7 @@
     '';
   };
 
-  # Declarative theme directories for Kitty and Starship
+  # Declarative theme directories
   xdg.configFile = {
     "kitty/themes" = {
       source = ../config/kitty/themes;
@@ -177,6 +177,10 @@
     };
     "starship/themes" = {
       source = ../config/starship/themes;
+      recursive = true;
+    };
+   "sfetch" = {
+      source = ../config/sfetch;
       recursive = true;
     };
   };

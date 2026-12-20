@@ -89,4 +89,9 @@
       frame_color = "#f7768e"
       timeout = 0
   '';
+
+  xdg.configFile."autowalls" = {
+    source = ../config/autowalls;
+    recursive = true;
+  };
 }

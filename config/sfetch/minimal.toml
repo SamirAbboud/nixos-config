@@ -1,0 +1,72 @@
+# Layout used to display system information.
+# The values inside `{}` are sfetch functions.
+layout = """
+
+ > {distro(false)}
+ > {kernel()}
+ > {wm()}
+ > {memory()}
+ > {shell()}
+ > {terminal()}
+ > {icon_theme()}
+ > {gtk_font()}
+󰊠 > {packages()}
+󰔚 > {uptime()}
+
+{colors(false, "  ")}
+"""
+
+# Colorize the output of fetch functions.
+# When false, functions use the surrounding text color instead.
+colorize_functions = false
+
+# Color used for normal text.
+# "logo" uses the main color of the selected logo.
+# You can also use a color number from 0 to 15.
+text_color = "logo"
+
+# Default color used for function output.
+# Colors are numbered from 0 to 15.
+functions_color = 8
+
+# Logo to display.
+# Use "auto" to automatically select the logo based on the distro.
+# You can also specify a distro name, such as "arch".
+#
+# For a custom logo, use an inline table with "logo" and "main_color".
+# The logo supports color placeholders from {0} to {15}.
+#
+# Example:
+#
+# logo = {
+#     logo = """{4}
+#     Your custom logo
+#     """,
+#     main_color = 4
+# }
+logo = {
+    logo = """{4}
+
+      \\\\  \\\\ //
+     ==\\\\__\\\\/ //
+       //   \\\\//
+    ==//     //==
+     //\\\\___//
+    // /\\\\  \\\\==
+      // \\\\  \\\\
+    """,
+    main_color = 4
+}
+
+# Number of spaces between the logo and system information.
+logo_info_whitespace = 8
+
+# Remove leading whitespace from every line in the layout.
+lstrip_info = false
+
+# Whether to print the logo.
+print_logo = true
+
+# Position of the logo.
+# Available values: "left", "top", "right", "bottom".
+logo_position = "left"
