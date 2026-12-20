@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+
+command -v nmcli >/dev/null 2>&1 || { echo "nmcli not found"; exit 1; }
+
+# Refresh scan and list unique SSIDs with signal/security
+networks="$(nmcli -t -f ACTIVE,SSID,SECURITY dev wifi list --rescan auto \
+  | awk -F: '$2 != "" { mark = ($1 == "yes") ? "* " : "  "; print mark $2 " (" ($3 == "" ? "open" : $3) ")" }' \
+  | awk '!seen[$0]++')"
+
+[ -n "$networks" ] || { notify-send "Wi-Fi" "No networks found"; exit 0; }
+
+chosen="$(printf '%s\n' "$networks" | dmenu -i -l 15 -fn "JetBrainsMonoNerdFont:size=14" -p "Wi-Fi:" || true)"
+[ -n "$chosen" ] || exit 0
+
+# Strip leading marker ("* " or "  ") and trailing " (security)"
+ssid="$(printf '%s\n' "$chosen" | sed 's/^[* ] //; s/ ([^)]*)$//')"
+
+# Try connecting directly first (works for saved or open networks)
+if nmcli dev wifi connect "$ssid" >/dev/null 2>&1; then
+  notify-send "Wi-Fi" "Connected to $ssid"
+  exit 0
+fi
+
+# Otherwise prompt for password
+password="$(printf '' | dmenu -P -fn "JetBrainsMonoNerdFont:size=14" -p "Password for $ssid:" 2>/dev/null \
+  || printf '' | dmenu -fn "JetBrainsMonoNerdFont:size=14" -p "Password for $ssid:" || true)"
+[ -n "$password" ] || exit 0
+
+if nmcli dev wifi connect "$ssid" password "$password" >/dev/null 2>&1; then
+  notify-send "Wi-Fi" "Connected to $ssid"
+else
+  notify-send "Wi-Fi" "Failed to connect to $ssid"
+fi

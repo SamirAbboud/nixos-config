@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+
+choice="$(printf '%s\n' \
+  "Lock" \
+  "Suspend" \
+  "Logout" \
+  "Reboot" \
+  "Shutdown" \
+  | dmenu -i -l 5 -fn "JetBrainsMonoNerdFont:size=16" -p "Power:" || true)"
+
+case "$choice" in
+  "Lock")
+    exec sh -c "$HOME/.config/oxwm/lock.sh"
+    ;;
+  "Suspend")
+    exec systemctl suspend
+    ;;
+  "Logout")
+    pkill -x oxwm || loginctl terminate-user "$USER"
+    ;;
+  "Reboot")
+    exec systemctl reboot
+    ;;
+  "Shutdown")
+    exec systemctl poweroff
+    ;;
+  *)
+    exit 0
+    ;;
+esac

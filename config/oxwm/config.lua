@@ -383,6 +383,16 @@ oxwm.key.chord({
     { {},         "P" }
 }, oxwm.spawn({ "sh", "-c", "dmenu-projects" }))
 
+oxwm.key.chord({
+    { { modkey }, "F" },
+    { {},         "X" }
+}, oxwm.spawn({ "sh", "-c", "dmenu-power" }))
+
+oxwm.key.chord({
+    { { modkey }, "F" },
+    { {},         "W" }
+}, oxwm.spawn({ "sh", "-c", "dmenu-wifi" }))
+
 
 -------------------------------------------------------------------------------
 -- Autostart
