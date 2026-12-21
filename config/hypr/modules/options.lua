@@ -25,28 +25,23 @@ hl.config({
 
     dwindle = {
         preserve_split = true,
-
-        -- specifies the scale factor of windows on the special workspace
-        -- AKA extra gaps for special workspaces
-        special_scale_factor = 0.95,
     },
 
     master = {
         new_on_top = true,
         new_status = "master",
-        special_scale_factor = 0.95,
     },
 
     scrolling = {
         explicit_column_widths = "0.7, 0.85, 1.0",
         column_width = 0.8,
 
-        -- when a window is focused, require that at least 
+        -- when a window is focused, require that at least
         -- a given fraction of it is visible for focus to follow. [0.0 - 1.0]
         -- 1.0 -> follow only on hard input
         follow_min_visible = 1.0,
 
-        -- When a column is focused, what method should be used to bring it into view. 
+        -- When a column is focused, what method should be used to bring it into view.
         -- 0: center,
         -- 1: fit
         focus_fit_method = 0,
@@ -92,7 +87,7 @@ hl.config({
             enabled = false,
             passes = 2,
         },
-        
+
         shadow = {
             enabled = false,
         }
@@ -101,20 +96,20 @@ hl.config({
     input = {
         kb_layout  = "us,ara",
         kb_options = "grp:alt_shift_toggle",
-        
+
         follow_mouse = 1,
         sensitivity = -0.2,
         numlock_by_default = true,
 
         -- 0: disabled
-        -- 1: focus will change to the window under the cursor 
+        -- 1: focus will change to the window under the cursor
         --    when changing from tiled-to-floating and vice versa
         -- 2: focus will also follow mouse on float-to-float switches.
         float_switch_override_focus = 0,
 
-        -- Controls the window focus behavior when a window is closed. 
-        -- 0: focus will shift to the next window candidate. 
-        -- 1: focus will shift to the window under the cursor. 
+        -- Controls the window focus behavior when a window is closed.
+        -- 0: focus will shift to the next window candidate.
+        -- 1: focus will shift to the window under the cursor.
         -- 2: focus will shift to the most recently used/active window.
         focus_on_close = 1,
 
@@ -123,7 +118,7 @@ hl.config({
             natural_scroll = true,
             disable_while_typing = false,
 
-            -- Button presses with 1, 2, or 3 fingers will be mapped to LMB, RMB, and MMB respectively. 
+            -- Button presses with 1, 2, or 3 fingers will be mapped to LMB, RMB, and MMB respectively.
             -- This disables interpretation of clicks based on location on the touchpad.
             clickfinger_behavior = true,
         }
@@ -144,16 +139,16 @@ hl.config({
         -- Whether Hyprland should focus an app that requests to be focused (an activate request)
         focus_on_activate = true,
 
-        -- if there is a fullscreen or maximized window, 
-        -- decide whether a tiled window requested to focus should replace it, 
-        -- stay behind or disable the fullscreen/maximized state. 
-        -- 0: ignore focus request (keep focus on fullscreen window) 
-        -- 1: takes over 
+        -- if there is a fullscreen or maximized window,
+        -- decide whether a tiled window requested to focus should replace it,
+        -- stay behind or disable the fullscreen/maximized state.
+        -- 0: ignore focus request (keep focus on fullscreen window)
+        -- 1: takes over
         -- 2: unfullscreen/unmaximize
         on_focus_under_fullscreen = 1,
 
-        -- controls the VRR (Adaptive Sync) of your monitors. 
-        -- 0: off 
+        -- controls the VRR (Adaptive Sync) of your monitors.
+        -- 0: off
         -- 1: on
         -- 2: fullscreen only
         -- 3: fullscreen with video or game content type
@@ -169,7 +164,7 @@ hl.config({
     },
 
     binds = {
-        -- If enabled, an attempt to switch to the currently focused workspace 
+        -- If enabled, an attempt to switch to the currently focused workspace
         -- will instead switch to the previous workspace. Akin to i3's auto_back_and_forth
         workspace_back_and_forth = true,
 
@@ -178,11 +173,11 @@ hl.config({
     },
 
     render = {
-        -- Whether the color management pipeline should be enabled or not 
+        -- Whether the color management pipeline should be enabled or not
         -- (requires a restart of Hyprland to fully take effect)
         cm_enabled = true,
 
-        -- Report content type to allow monitor profile autoswitch 
+        -- Report content type to allow monitor profile autoswitch
         -- (may result in a black screen during the switch)
         send_content_type = false,
     },
@@ -195,7 +190,7 @@ hl.config({
 
     gestures = {
         workspace_swipe_distance = 1000,
-        workspace_swipe_min_speed_to_force = 1000,
+        workspace_swipe_min_speed_to_force = 200,
         workspace_swipe_direction_lock = false,
         workspace_swipe_create_new = false,
         workspace_swipe_cancel_ratio = 0.1,
