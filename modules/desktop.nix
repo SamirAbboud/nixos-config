@@ -16,7 +16,6 @@
     vscodium
     loupe
     gnome-text-editor
-    mpv
     pavucontrol
 
     # Desktop & Hyprland Environment
@@ -45,15 +44,6 @@
     imagemagick
     xss-lock
     dunst
-
-    # Thunar File Manager
-    thunar
-    thunar-archive-plugin
-    thunar-volman
-    tumbler
-    ffmpegthumbnailer
-    ffmpeg
-    xfconf
   ];
 
   xdg.configFile."dunst/dunstrc".text = ''
