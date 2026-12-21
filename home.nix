@@ -4,6 +4,7 @@
     ./modules/desktop.nix
     ./modules/dev.nix
     ./modules/mpv.nix
+    ./modules/nvim.nix
     ./modules/system.nix
     ./modules/suckless.nix
     ./modules/terminal.nix

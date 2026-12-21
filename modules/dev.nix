@@ -1,10 +1,5 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
-    # Core Dev Tools
-    neovim
-    tree-sitter
-    ripgrep
-
     # Nix
     nil
     alejandra
