@@ -8,6 +8,7 @@
     ./modules/suckless.nix
     ./modules/terminal.nix
     ./modules/thunar.nix
+    ./modules/vim.nix
   ];
   home.username = "samir";
   home.homeDirectory = "/home/samir";
