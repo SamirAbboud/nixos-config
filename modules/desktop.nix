@@ -18,13 +18,8 @@
     gnome-text-editor
     pavucontrol
 
-    # Desktop & Hyprland Environment
-    hypridle
-    hyprlock
-    waybar
-    swaynotificationcenter
+    # Desktop Environment
     rofi
-    awww
     xdg-user-dirs
     nwg-look
     kdePackages.qtstyleplugin-kvantum

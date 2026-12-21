@@ -3,6 +3,7 @@
     ./modules/bash.nix
     ./modules/desktop.nix
     ./modules/dev.nix
+    ./modules/hyprland.nix
     ./modules/mpv.nix
     ./modules/nvim.nix
     ./modules/system.nix
