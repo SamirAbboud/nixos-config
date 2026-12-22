@@ -17,7 +17,7 @@ end
 
 -- Runs script with given name
 local function run_script(script_name)
-    return hl.dsp.exec_cmd(scripts .. script_name)        
+    return hl.dsp.exec_cmd(scripts .. script_name)
 end
 
 -- toggle_rofi is a script that adds toggle behavior to rofi
@@ -45,7 +45,7 @@ hl.bind(mainMod .. " + B", run(fileManager))
 hl.bind(mainMod .. " + N", run(browser))
 hl.bind(mainMod .. " + M", run(code))
 
--- Cycle current workspace layout 
+-- Cycle current workspace layout
 hl.bind(mainMod ..  " + tab",         run_script("cycle_layout"))
 hl.bind(mainMod .. " + SHIFT + tab", run_script("cycle_layout --prev"))
 
@@ -71,7 +71,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close()) -- Close window
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.kill()) -- Kill window
 hl.bind(mainMod .. " + W",           hl.dsp.window.center()) -- Centers window if it is floating
 hl.bind(mainMod .. " + U",           hl.dsp.window.pin())    -- Pins floating window
-hl.bind(mainMod .. " + Z",           hl.dsp.window.resize({x = -80, y = -75, relative = true})) -- Make window x-80 y-75 smaller 
+hl.bind(mainMod .. " + Z",           hl.dsp.window.resize({x = -80, y = -75, relative = true})) -- Make window x-80 y-75 smaller
 hl.bind(mainMod .. " + C",           hl.dsp.window.resize({x =  80, y =  75, relative = true})) -- Make window x+80 y+75 bigger
 hl.bind(mainMod .. " + SHIFT + F",   hl.dsp.window.fullscreen({ action = "toggle" }))
 
@@ -121,7 +121,7 @@ hl.bind(mainMod .. " + EQUAL",          run_script("volume +2"), {repeating = tr
 hl.bind(mainMod .. " + period",         run("playerctl next"))                         -- Play next song
 hl.bind(mainMod .. " + comma",          run("playerctl previous"))                     -- Play previous song
 hl.bind(mainMod .. " + slash",          run("playerctl play-pause"))                   -- Play or pause song
-hl.bind(mainMod .. " + SHIFT + slash",  run("autowalls toggle"))                       -- Toggle wallpapers cycling 
+hl.bind(mainMod .. " + SHIFT + slash",  run("autowalls toggle"))                       -- Toggle wallpapers cycling
 hl.bind(mainMod .. " + SHIFT + period", run("autowalls next"))                         -- Set next wallpaper
 hl.bind(mainMod .. " + SHIFT + comma",  run("autowalls prev"))                         -- Set previous wallpaper
 

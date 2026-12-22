@@ -26,7 +26,7 @@ hl.window_rule({ stay_focused = true, match = { class = "xfce-polkit" }})
 hl.window_rule({ stay_focused = true, match = { title = "^(Rename device)$", class = "blueman-manager" }})
 
 
--- Tags 
+-- Tags
 hl.window_rule({ float = true,    match = { tag = "float" }})
 hl.window_rule({ opacity = 1,     match = { tag = "opaque" }})
 hl.window_rule({ border_size = 2, match = { tag = "bordered" }})
@@ -34,7 +34,7 @@ hl.window_rule({ border_size = 2, match = { tag = "bordered" }})
 
 hl.window_rule({
     name = "Float by title",
-    match = { 
+    match = {
         title = "Font Manager|Volume Control|Qalculate!|Library|Add bookmark"
     },
 
@@ -45,7 +45,7 @@ hl.window_rule({
 
 hl.window_rule({
     name = "Float by class",
-    match = { 
+    match = {
         class = "blueman-manager|blueman-services|nwg-look|rog-control-center|org.qbittorrent.qBittorrent|kvantummanager|\
                  org.gnome.seahorse.Application|xfce-polkit|org.polymc.PolyMC|engrampa|nm-connection-editor|system-config-printer|hyprland-share-picker|\
                  org.bleachbit.BleachBit|vlc|exo-desktop-item-edit|xdg-desktop-portal-gtk|org.gnome.eog|qt6ct|spotify|Spotify|xfce-polkit"
@@ -83,7 +83,7 @@ hl.window_rule({
         title = "^(File Operation Progress)$",
         class = "(thunar|Thunar)",
     },
-    
+
     focus_on_activate = false,
     move = "1460 970"
 })
@@ -113,7 +113,7 @@ hl.window_rule({
     match = {
         class = "codium|vesktop|zen",
     },
-    
+
     scrolling_width = 0.95
 })
 

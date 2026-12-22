@@ -19,7 +19,6 @@
     pavucontrol
 
     # Desktop Environment
-    rofi
     xdg-user-dirs
     nwg-look
     kdePackages.qtstyleplugin-kvantum

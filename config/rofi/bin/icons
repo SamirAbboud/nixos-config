@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+selection="$(
+    cat "$HOME/.config/rofi/bin/icons.txt" \
+    | rofi -dmenu -theme "$HOME/.config/rofi/themes/clipboard.rasi"
+)"
+
+[ -z "$selection" ] && exit 0
+
+printf '%s' "$selection" \
+    | awk '{printf "%s", $1}' \
+    | wl-copy
+
+sleep 0.1
+
+wtype -M ctrl v -m ctrl

@@ -20,7 +20,7 @@ hl.config({
         },
 
         no_focus_fallback = true,
-        layout = "scrolling",
+        layout = "dwindle",
     },
 
     dwindle = {
