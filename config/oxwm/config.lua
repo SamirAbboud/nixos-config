@@ -249,7 +249,9 @@ oxwm.bar.set_scheme_urgent(colors.red, colors.bg, colors.red)
 
 oxwm.key.bind({ modkey }, "Return", oxwm.spawn_terminal())
 -- Launch Dmenu
-oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "dmenu-apps" }))
+-- oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "dmenu-apps" }))
+-- Launch Rofi
+oxwm.key.bind({ modkey }, "D", oxwm.spawn("~/.config/rofi/bin/drun"))
 
 -- Basic application launchers
 oxwm.key.bind({ modkey }, "E", oxwm.spawn({ "thunar" }))
@@ -363,11 +365,11 @@ oxwm.key.bind({ modkey, "Control", "Shift" }, "8", oxwm.tag.toggletag(7))
 oxwm.key.bind({ modkey, "Control", "Shift" }, "9", oxwm.tag.toggletag(8))
 
 -- General keybindings for volume, brightness and media controls
-oxwm.key.bind({}, "XF86AudioLowerVolume", oxwm.spawn("~/.local/bin/volume -5"))
-oxwm.key.bind({}, "XF86AudioRaiseVolume", oxwm.spawn("~/.local/bin/volume +5"))
-oxwm.key.bind({}, "XF86AudioMute", oxwm.spawn("~/.local/bin/volume mute"))
-oxwm.key.bind({}, "XF86MonBrightnessUp", oxwm.spawn("~/.local/bin/brightness 5%+"))
-oxwm.key.bind({}, "XF86MonBrightnessDown", oxwm.spawn("~/.local/bin/brightness 5%-"))
+oxwm.key.bind({}, "XF86AudioLowerVolume", oxwm.spawn("volume -5"))
+oxwm.key.bind({}, "XF86AudioRaiseVolume", oxwm.spawn("volume +5"))
+oxwm.key.bind({}, "XF86AudioMute", oxwm.spawn("volume mute"))
+oxwm.key.bind({}, "XF86MonBrightnessUp", oxwm.spawn("brightness 5%+"))
+oxwm.key.bind({}, "XF86MonBrightnessDown", oxwm.spawn("brightness 5%-"))
 
 -------------------------------------------------------------------------------
 -- Advanced: Keychords
