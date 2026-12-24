@@ -13,17 +13,6 @@
 ---@module 'oxwm'
 
 -------------------------------------------------------------------------------
--- Helper Functions
--------------------------------------------------------------------------------
-local function screenshot(select)
-    local dir = os.getenv("XDG_PICTURES_DIR") or (os.getenv("HOME") .. "/Pictures")
-    local file = dir .. "/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"
-    local flag = select and "-s" or ""
-    local cmd = string.format('mkdir -p "%s/Screenshots" && maim %s | tee "%s" | xclip -selection clipboard -t image/png', dir, flag, file)
-    return oxwm.spawn({ "sh", "-c", cmd })
-end
-
--------------------------------------------------------------------------------
 -- Variables
 -------------------------------------------------------------------------------
 -- Define your variables here for easy customization throughout the config.
@@ -258,8 +247,8 @@ oxwm.key.bind({ modkey }, "E", oxwm.spawn({ "thunar" }))
 oxwm.key.bind({ modkey }, "B", oxwm.spawn({ "firefox" }))
 
 -- Copy screenshot to clipboard
-oxwm.key.bind({}, "Print", screenshot(false))
-oxwm.key.bind({ "Shift" }, "Print", screenshot(true))
+oxwm.key.bind({}, "Print", oxwm.spawn("screenshot"))
+oxwm.key.bind({ "Shift" }, "Print", oxwm.spawn("screenshot --select"))
 
 -- Kill focused window
 oxwm.key.bind({ modkey }, "Q", oxwm.client.kill())
