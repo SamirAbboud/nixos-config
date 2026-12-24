@@ -1,19 +1,6 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
-    # Terminal Utilities
-    kitty
-    starship
-    tmux
-    eza
-    zoxide
-    fzf
-    bat
-    duf
-    dust
-    tree
-    jq
-    unzip
-    yt-dlp
+    # Desktop, Hardware & System Utilities
     brightnessctl
     playerctl
     libnotify
@@ -21,14 +8,9 @@
     blueman
     networkmanagerapplet
     mission-center
-    btop
     powertop
     sassc
-    rsync
-    trash-cli
     pulseaudio
-    peaclock
-
     woeusb-ng
     ntfs3g
 

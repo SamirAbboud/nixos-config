@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-{
+{pkgs, ...}: {
   programs.kitty = {
     enable = true;
 
@@ -169,6 +167,24 @@
     '';
   };
 
+  home.packages = with pkgs; [
+    starship
+    bat
+    eza
+    zoxide
+    fzf
+    duf
+    dust
+    tree
+    jq
+    unzip
+    btop
+    rsync
+    trash-cli
+    peaclock
+    yt-dlp
+  ];
+
   # Declarative theme directories
   xdg.configFile = {
     "kitty/themes" = {
@@ -179,8 +195,12 @@
       source = ../config/starship/themes;
       recursive = true;
     };
-   "sfetch" = {
+    "sfetch" = {
       source = ../config/sfetch;
+      recursive = true;
+    };
+    "bat" = {
+      source = ../config/bat;
       recursive = true;
     };
   };
