@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   home.pointerCursor = {
     enable = true;
     name = "Bibata-Modern-Ice";
@@ -77,6 +77,11 @@
 
   xdg.configFile."autowalls" = {
     source = ../config/autowalls;
+    recursive = true;
+  };
+
+  xdg.configFile."picom" = {
+    source = ../config/picom;
     recursive = true;
   };
 }
