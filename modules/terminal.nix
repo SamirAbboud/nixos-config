@@ -183,6 +183,7 @@
     trash-cli
     peaclock
     yt-dlp
+    yazi
   ];
 
   # Declarative theme directories
@@ -201,6 +202,10 @@
     };
     "bat" = {
       source = ../config/bat;
+      recursive = true;
+    };
+    "yazi" = {
+      source = ../config/yazi;
       recursive = true;
     };
   };
