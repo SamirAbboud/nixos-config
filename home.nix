@@ -22,6 +22,10 @@
     "$HOME/.local/bin"
   ];
 
+  home.sessionVariables = {
+    NEWT_COLORS = "root=white,black border=blue,black window=white,black shadow=black,black title=magenta,black button=black,blue actbutton=black,cyan compactbutton=white,black checkbox=white,black actcheckbox=black,blue entry=white,black disentry=gray,black label=white,black listbox=white,black actlistbox=black,blue sellistbox=white,blue actsellistbox=black,cyan textbox=white,black acttextbox=black,cyan emptyscale=,gray fullscale=,blue helptext=gray,black roottext=gray,black";
+  };
+
   programs.home-manager.enable = true;
   fonts.fontconfig.enable = false;
 }

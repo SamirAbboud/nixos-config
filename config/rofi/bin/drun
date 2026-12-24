@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
 if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
-    rofi -theme ~/.config/rofi/themes/launcher.rasi \
-         -show drun \
-         -modi "drun,run,filebrowser" \
-         -display-drun "" \
-         -display-run "" \
-         -display-filebrowser "󰉋"
+  rofi -theme ~/.config/rofi/themes/launcher.rasi \
+    -show drun \
+    -modi "drun,run,filebrowser" \
+    -display-drun "" \
+    -display-run "" \
+    -display-filebrowser "󰉋"
 else
-    rofi -theme ~/.config/rofi/themes/launcher-oxwm.rasi \
-         -show drun
+  rofi -theme ~/.config/rofi/themes/launcher-oxwm.rasi \
+    -show drun
 fi

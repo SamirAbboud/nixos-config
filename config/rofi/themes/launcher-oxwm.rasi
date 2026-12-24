@@ -3,7 +3,6 @@ configuration{
     icon-theme: "Tela-dark";
     show-icons: true;
     terminal: "st";
-    run-shell-command: "{terminal} -e env TERM=xterm-256color {cmd}";
     drun-display-format: "{icon} {name}";
     location: 0;
     disable-history: false;
