@@ -38,6 +38,7 @@
     imagemagick
     xss-lock
     dunst
+    xdotool
   ];
 
   xdg.configFile."dunst/dunstrc".text = ''

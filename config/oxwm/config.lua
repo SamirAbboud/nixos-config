@@ -239,8 +239,13 @@ oxwm.bar.set_scheme_urgent(colors.red, colors.bg, colors.red)
 oxwm.key.bind({ modkey }, "Return", oxwm.spawn_terminal())
 -- Launch Dmenu
 -- oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "dmenu-apps" }))
--- Launch Rofi
+
+-- Launch Rofi Menus
 oxwm.key.bind({ modkey }, "D", oxwm.spawn("~/.config/rofi/bin/drun"))
+oxwm.key.bind({ modkey }, "Escape", oxwm.spawn("~/.config/rofi/bin/logout"))
+oxwm.key.bind({ modkey }, "V", oxwm.spawn("~/.config/rofi/bin/clipboard"))
+oxwm.key.bind({ modkey, "Shift" }, "V", oxwm.spawn("~/.config/rofi/bin/icons"))
+oxwm.key.bind({ modkey, "Control" }, "V", oxwm.spawn("~/.config/rofi/bin/emoji"))
 
 -- Basic application launchers
 oxwm.key.bind({ modkey }, "E", oxwm.spawn({ "thunar" }))

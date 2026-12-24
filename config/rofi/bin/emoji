@@ -7,10 +7,14 @@ selection="$(
 
 [ -z "$selection" ] && exit 0
 
-printf '%s' "$selection" \
-    | awk '{printf "%s", $1}' \
-    | wl-copy
+emoji="$(printf '%s' "$selection" | awk '{printf "%s", $1}')"
 
-sleep 0.1
-
-wtype -M ctrl v -m ctrl
+if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
+    printf '%s' "$emoji" | wl-copy
+    sleep 0.1
+    wtype -M ctrl v -m ctrl
+else
+    printf '%s' "$emoji" | xclip -selection clipboard
+    sleep 0.1
+    xdotool key --clearmodifiers ctrl+v
+fi

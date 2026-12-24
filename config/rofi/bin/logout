@@ -55,7 +55,7 @@ run_cmd() {
 			if [[ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]]; then
 				hyprctl dispatch 'hl.dsp.exit()'
 			else
-				loginctl terminate-session "$XDG_SESSION_ID"
+        loginctl terminate-session "${XDG_SESSION_ID:-self}"
 			fi
 		fi
 	else

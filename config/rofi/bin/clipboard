@@ -1,18 +1,31 @@
 #!/usr/bin/env bash
 
-selection="$(
-    cliphist list \
-        | rofi -theme ~/.config/rofi/themes/clipboard.rasi \
-            -dmenu -sync -display-columns 2
-)"
+if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
+    selection="$(
+        cliphist list \
+            | rofi -theme "$HOME/.config/rofi/themes/clipboard.rasi" \
+                -dmenu -sync -display-columns 2
+    )"
 
-[ -z "$selection" ] && exit 0
+    [ -z "$selection" ] && exit 0
 
-printf '%s\n' "$selection" \
-    | cliphist decode \
-    | wl-copy
+    printf '%s\n' "$selection" \
+        | cliphist decode \
+        | wl-copy
 
+    sleep 0.1 # Increase to 0.2 if focus returns slowly
+    wtype -M ctrl v -m ctrl
+else
+    selection="$(
+        greenclip print \
+            | rofi -theme "$HOME/.config/rofi/themes/clipboard.rasi" \
+                -dmenu -sync
+    )"
 
-sleep 0.1 # Increase to 0.2 if focus returns slowly
+    [ -z "$selection" ] && exit 0
 
-wtype -M ctrl v -m ctrl
+    printf '%s' "$selection" | xclip -selection clipboard
+
+    sleep 0.1 # Increase to 0.2 if focus returns slowly
+    xdotool key --clearmodifiers ctrl+v
+fi
