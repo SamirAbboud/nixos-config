@@ -372,6 +372,17 @@ oxwm.key.bind({}, "XF86MonBrightnessDown", oxwm.spawn("brightness 5%-"))
 -- Dmenu scripts namespace (Mod+F prefix)
 oxwm.key.chord({
     { { modkey }, "F" },
+    { {},         "A" }
+}, oxwm.spawn({ "sh", "-c", "dmenu-apps" }))
+
+oxwm.key.chord({
+    { { modkey }, "F" },
+    { {},         "B" }
+}, oxwm.spawn({ "sh", "-c", "dmenu-bookmarks" }))
+
+
+oxwm.key.chord({
+    { { modkey }, "F" },
     { {},         "T" }
 }, oxwm.spawn({ "sh", "-c", "dmenu-tmux" }))
 
