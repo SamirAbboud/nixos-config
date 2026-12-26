@@ -177,6 +177,12 @@
     enable = true;
     xkb.layout = "us";
     windowManager.oxwm.enable = true;
+    displayManager.sessionCommands = ''
+      xrdb -merge "$HOME/.Xresources"
+      if [ -f "$HOME/.local/state/dpi" ]; then
+        echo "Xft.dpi: $(cat "$HOME/.local/state/dpi")" | xrdb -merge
+      fi
+    '';
   };
 
   security.pam.services.i3lock.enable = true;

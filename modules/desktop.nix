@@ -8,6 +8,10 @@
     x11.enable = true;
   };
 
+  xresources.properties = {
+    "Xft.dpi" = 96;
+  };
+
   home.packages = with pkgs; [
     # GUI Apps
     firefox
