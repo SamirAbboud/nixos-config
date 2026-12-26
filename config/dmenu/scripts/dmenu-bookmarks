@@ -6,7 +6,7 @@ PERS_FILE="${PERS_FILE:-$HOME/.config/bookmarks/personal.txt}"
 WORK_FILE="${WORK_FILE:-$HOME/.config/bookmarks/work.txt}"
 
 # dmenu look
-DMENU="dmenu -i -l 30 -fn 'JetBrainsMono Nerd Font:size=14' -p 'Bookmarks:'"
+DMENU="dmenu -i -c -bw 3 -W 900 -l 30 -h 40 -fn 'JetBrainsMono Nerd Font:size=14' -p 'Bookmarks:'"
 
 # Browsers
 FIREFOX="$(command -v firefox || true)"
