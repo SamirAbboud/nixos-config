@@ -164,6 +164,7 @@ in
     shellAliases = {
       # General Utilities
       code = "codium";
+      zed = "zeditor";
       ht = "htop";
       cls = "clear";
 

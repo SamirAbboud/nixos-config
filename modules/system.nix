@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   home.packages = with pkgs; [
     # Desktop, Hardware & System Utilities
     brightnessctl
@@ -13,6 +13,8 @@
     pulseaudio
     woeusb-ng
     ntfs3g
+    file
+    smem
 
     # Wayland Screen & Clipboard Tools
     wl-clipboard

@@ -18,6 +18,7 @@
     google-chrome
     telegram-desktop
     vscodium
+    zed-editor
     loupe
     gnome-text-editor
     pavucontrol

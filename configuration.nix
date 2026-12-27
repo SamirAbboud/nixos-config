@@ -115,6 +115,19 @@
   # DYNAMIC LINKER (NIX-LD FOR FNM / UNPATCHED BINARIES)
   # ===========================================================================
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    libx11
+    libxft
+    libxinerama
+    libxcursor
+    libxrandr
+    libxi
+    libxcb
+    libxkbcommon
+    fontconfig
+    freetype
+    harfbuzz
+  ];
 
   # ===========================================================================
   # SECURITY & PKI (LOCAL CA TRUST)
