@@ -231,12 +231,12 @@
   # FONTS CONFIGURATION
   # ===========================================================================
   fonts = {
+    enableDefaultPackages = false;
     packages = with pkgs; [
       jetbrains-mono
       nerd-fonts.jetbrains-mono
       noto-fonts
       noto-fonts-color-emoji
-      freefont_ttf
     ];
 
     fontconfig = {
@@ -244,27 +244,9 @@
 
       defaultFonts = {
         sansSerif = [ "Noto Sans" "Noto Kufi Arabic" ];
-        serif     = [ "Noto Serif" "FreeSerif" ];
-        monospace = [ "Noto Sans Mono" "FreeMono" ];
+        serif     = [ "Noto Serif" "Noto Kufi Arabic" ];
+        monospace = [ "Noto Sans Mono" "Noto Kufi Arabic" ];
       };
-
-      localConf = ''
-        <?xml version="1.0"?>
-        <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
-        <fontconfig>
-          <match target="pattern">
-            <test name="lang" compare="contains">
-              <string>ar</string>
-            </test>
-            <test name="family">
-              <string>sans-serif</string>
-            </test>
-            <edit name="family" mode="prepend" binding="strong">
-              <string>Noto Kufi Arabic</string>
-            </edit>
-          </match>
-        </fontconfig>
-      '';
     };
   };
 

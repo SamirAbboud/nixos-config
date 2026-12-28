@@ -16,6 +16,7 @@
     # GUI Apps
     firefox
     google-chrome
+    brave
     telegram-desktop
     vscodium
     zed-editor
