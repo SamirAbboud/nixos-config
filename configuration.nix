@@ -127,6 +127,9 @@
     fontconfig
     freetype
     harfbuzz
+    libGL
+    wayland
+    vulkan-loader
   ];
 
   # ===========================================================================

@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, pkgsUnstable, ... }: {
   home.packages = with pkgs; [
     # Nix
     nil
@@ -20,13 +20,6 @@
     gnumake
     cmake
     perl
-
-    # Rust
-    cargo
-    rustc
-    rust-analyzer
-    clippy
-    rustfmt
 
     # Go & Zig
     go
@@ -72,5 +65,12 @@
     # API
     httpie
     httpie-desktop
-  ];
+  ] ++ (with pkgsUnstable; [
+    # Rust
+    cargo
+    rustc
+    rust-analyzer
+    clippy
+    rustfmt
+  ]);
 }
