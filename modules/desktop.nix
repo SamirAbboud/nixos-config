@@ -23,6 +23,7 @@
     loupe
     gnome-text-editor
     pavucontrol
+    yaak
 
     # Desktop Environment
     xdg-user-dirs
