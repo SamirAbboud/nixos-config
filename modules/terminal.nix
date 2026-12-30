@@ -52,6 +52,94 @@
     };
   };
 
+  programs.alacritty = {
+    enable = true;
+
+    settings = {
+      general.import = [ "themes/tokyonight.toml" ];
+      general.live_config_reload = true;
+
+      font = {
+        normal = {
+          family = "JetBrainsMono Nerd Font";
+          style = "SemiBold";
+        };
+        bold = {
+          family = "JetBrainsMono Nerd Font";
+          style = "Bold";
+        };
+        italic = {
+          family = "JetBrainsMono Nerd Font";
+          style = "SemiBold Italic";
+        };
+        bold_italic = {
+          family = "JetBrainsMono Nerd Font";
+          style = "Bold Italic";
+        };
+        size = 12.8;
+      };
+
+      window = {
+        padding = {
+          x = 10;
+          y = 10;
+        };
+        decorations = "None";
+        opacity = 0.9;
+      };
+
+      cursor = {
+        style = {
+          shape = "Underline";
+          blinking = "On";
+        };
+        blink_interval = 530;
+      };
+
+      selection = {
+        save_to_clipboard = true;
+      };
+
+      bell = {
+        duration = 0;
+      };
+    };
+  };
+
+  programs.ghostty = {
+    enable = true;
+
+    settings = {
+      theme = "tokyonight";
+
+      # Font
+      font-family = "JetBrainsMono Nerd Font";
+      font-style = "SemiBold";
+      font-style-bold = "Bold";
+      font-style-italic = "SemiBold Italic";
+      font-style-bold-italic = "Bold Italic";
+      font-size = 12.8;
+      font-thicken = true;
+
+      # Window
+      window-padding-x = 10;
+      window-padding-y = 10;
+      window-decoration = false;
+      window-save-state = "never";
+      background-opacity = 0.9;
+
+      # Cursor
+      cursor-style = "underline";
+      cursor-style-blink = true;
+
+      # Selection & General
+      copy-on-select = "clipboard";
+      confirm-close-surface = false;
+      shell-integration = "none";
+      gtk-titlebar = false;
+    };
+  };
+
   programs.tmux = {
     enable = true;
     shell = "${pkgs.bashInteractive}/bin/bash";
@@ -190,6 +278,14 @@
   xdg.configFile = {
     "kitty/themes" = {
       source = ../config/kitty/themes;
+      recursive = true;
+    };
+    "alacritty/themes" = {
+      source = ../config/alacritty/themes;
+      recursive = true;
+    };
+    "ghostty/themes" = {
+      source = ../config/ghostty/themes;
       recursive = true;
     };
     "starship/themes" = {
