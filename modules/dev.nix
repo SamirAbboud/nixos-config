@@ -17,6 +17,12 @@
     # C / C++
     clang-tools
     gcc
+    (pkgs.runCommand "clang-only" {} ''
+      mkdir -p $out/bin
+      ln -s ${pkgs.clang}/bin/clang $out/bin/clang
+      ln -s ${pkgs.clang}/bin/clang++ $out/bin/clang++
+    '')
+    lld
     gnumake
     cmake
     perl

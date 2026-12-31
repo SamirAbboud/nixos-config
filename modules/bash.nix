@@ -305,6 +305,9 @@ in
         fi
       }
 
+      # Local overrides (not managed by Home Manager)
+      [[ -f "$HOME/.bashrc.local" ]] && source "$HOME/.bashrc.local"
+
       # =========================================================================
       # INTERACTIVE LINE EDITOR (BLE.SH)
       # =========================================================================
