@@ -4,6 +4,12 @@ vim.filetype.add({
   },
 })
 
+vim.filetype.add({
+  extension = {
+    blood = "blood",
+  },
+})
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = {
     "html",

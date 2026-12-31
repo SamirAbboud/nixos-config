@@ -123,7 +123,14 @@ function M.setup()
 
           -- 1. Validate executable existence on system $PATH
           if binary and vim.fn.executable(binary) == 1 then
-            local root_dir = vim.fs.root(args.buf, config.root_markers or { ".git" })
+            local root_dir
+            if type(config.root_dir) == "function" then
+              config.root_dir(args.buf, function(dir) root_dir = dir end)
+            elseif type(config.root_dir) == "string" then
+              root_dir = config.root_dir
+            else
+              root_dir = vim.fs.root(args.buf, config.root_markers or { ".git" })
+            end
             vim.lsp.start({
               name = name,
               cmd = config.cmd,
