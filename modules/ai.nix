@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   # Open WebUI (system-level service, serves chat UI on http://127.0.0.1:8080)
@@ -12,6 +12,9 @@
     };
   };
 
+  # Don't start Open WebUI automatically at boot
+  systemd.services.open-webui.wantedBy = lib.mkForce [ ];
+
   home-manager.users.samir = { ... }: {
     # Ollama (local LLM backend)
     services.ollama = {
@@ -23,6 +26,9 @@
         # OLLAMA_IGPU_ENABLE = "1";
       };
     };
+
+    # Don't start Ollama automatically at login
+    systemd.user.services.ollama.Install.WantedBy = lib.mkForce [ ];
 
     # OpenCode (terminal AI coding agent wired to local Ollama)
     home.packages = with pkgs; [
