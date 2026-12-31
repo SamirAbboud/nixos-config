@@ -43,6 +43,7 @@
 
         modules = [
           ./configuration.nix
+          ./modules/ai.nix
 
           home-manager.nixosModules.home-manager
 
