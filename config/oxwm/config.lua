@@ -423,6 +423,7 @@ oxwm.autostart("xsetroot -cursor_name left_ptr")
 oxwm.autostart("xwallpaper --zoom ~/Pictures/Wallpapers/wall1.png")
 oxwm.autostart("greenclip daemon")
 oxwm.autostart("setxkbmap -layout us,ara -option grp:alt_shift_toggle")
+oxwm.autostart("xset r rate 200 35")
 
 -- Screen lock
 oxwm.autostart("xset s 300")
