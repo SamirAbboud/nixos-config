@@ -193,6 +193,10 @@
     enable = true;
     xkb.layout = "us";
     windowManager.oxwm.enable = true;
+    desktopManager.xfce = {
+      enable = true;
+      enableScreensaver = false;
+    };
     displayManager.sessionCommands = ''
       xrdb -merge "$HOME/.Xresources"
       if [ -f "$HOME/.local/state/dpi" ]; then
@@ -264,6 +268,7 @@
     htop
     pciutils
     xinit
+    xfce4-whiskermenu-plugin
   ];
 
   environment.pathsToLink = [ "/share/oxwm" ];

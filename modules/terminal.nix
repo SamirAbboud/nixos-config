@@ -84,7 +84,6 @@
           x = 10;
           y = 10;
         };
-        decorations = "None";
         opacity = 0.9;
       };
 
@@ -124,7 +123,7 @@
       # Window
       window-padding-x = 10;
       window-padding-y = 10;
-      window-decoration = false;
+      window-decoration = "server";
       window-save-state = "never";
       background-opacity = 0.9;
 
